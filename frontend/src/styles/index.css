@@ -1,4 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #080D18;
+  --color-brand-surface: #111B2B;
+  --color-brand-elevated: #172438;
+  --color-brand-border: #1E2D44;
+  --color-brand-cyan: #00D4FF;
+  --color-brand-blue: #3688FF;
+}
 
 :root {
   --bg-base: #080D18;
@@ -243,6 +253,21 @@ code, pre, .font-mono {
   50% {
     box-shadow: 0 0 30px rgba(0, 212, 255, 0.55), inset 0 0 15px rgba(0, 212, 255, 0.25);
   }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .mic-active {

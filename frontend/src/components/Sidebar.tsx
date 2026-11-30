@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { NavSection } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 interface SidebarProps {
   currentSection: NavSection;
@@ -27,43 +28,45 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onCloseMobileMenu,
   onNavigateHome,
 }) => {
+  const { t } = useLanguage();
+
   const navItems = [
     {
       id: 'home' as NavSection,
-      label: 'Home',
+      label: t.nav.home,
       icon: Home,
-      description: 'System overview & quick actions',
+      description: t.nav.homeDesc,
     },
     {
       id: 'voice' as NavSection,
-      label: 'Voice Assistant',
+      label: t.nav.voice,
       icon: Mic,
-      description: 'Speak appliance symptoms',
+      description: t.nav.voiceDesc,
       highlight: true,
     },
     {
       id: 'explore' as NavSection,
-      label: 'Explore Repairs',
+      label: t.nav.explore,
       icon: Wrench,
-      description: 'Search & browse knowledge',
+      description: t.nav.exploreDesc,
     },
     {
       id: 'contribute' as NavSection,
-      label: 'Contribute Repair',
+      label: t.nav.contribute,
       icon: PlusCircle,
-      description: 'Share technician experience',
+      description: t.nav.contributeDesc,
     },
     {
       id: 'contributions' as NavSection,
-      label: 'My Contributions',
+      label: t.nav.contributions,
       icon: Award,
-      description: 'Technician authored fixes',
+      description: t.nav.contributionsDesc,
     },
     {
       id: 'history' as NavSection,
-      label: 'Search History',
+      label: t.nav.history,
       icon: Clock,
-      description: 'Previous voice & text queries',
+      description: t.nav.historyDesc,
     },
   ];
 
@@ -87,7 +90,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       )}
 
       <aside
-        className={`fixed lg:sticky top-0 h-screen w-64 bg-[#080D18] border-r border-[#1E2D44] z-50 transition-transform duration-200 ease-in-out flex flex-col justify-between p-4 sm:p-5 flex-shrink-0 select-none overflow-y-auto ${
+        className={`fixed lg:sticky top-0 h-screen w-68 lg:w-[270px] bg-[#080D18] border-r border-[#1E2D44] z-50 transition-transform duration-200 ease-in-out flex flex-col justify-between p-4 sm:p-5 flex-shrink-0 select-none overflow-y-auto ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -111,7 +114,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </span>
                 </div>
                 <p className="text-xs text-[#94A3B8] font-medium leading-none mt-1 truncate">
-                  Every Fix Has a Voice.
+                  {t.nav.tagline}
                 </p>
               </div>
             </div>
@@ -128,8 +131,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {/* Navigation Items */}
           <div className="space-y-1.5">
             <div className="text-[11px] font-bold uppercase tracking-widest text-[#64748B] px-3 mb-2 flex items-center justify-between">
-              <span>Main Menu</span>
-              <span className="text-[10px] font-mono text-[#475569]">LOCAL</span>
+              <span>{t.nav.mainMenu}</span>
+              <span className="text-[10px] font-mono text-[#475569]">{t.nav.local}</span>
             </div>
 
             {navItems.map((item) => {
@@ -138,6 +141,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               return (
                 <button
                   key={item.id}
+                  data-nav={item.id}
                   onClick={() => handleNavClick(item.id)}
                   className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-all group ${
                     isActive
@@ -157,7 +161,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     >
                       <Icon className="w-4 h-4" />
                     </div>
-                    <span className="text-sm truncate flex items-center gap-1.5">
+                    <span className="text-xs sm:text-sm flex items-center gap-1.5 whitespace-nowrap">
                       {item.label}
                       {item.highlight && (
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-pulse flex-shrink-0" />
@@ -180,10 +184,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="bg-[#111B2B] border border-[#1E2D44] rounded-xl p-3.5">
             <div className="flex items-center gap-2 text-xs font-semibold text-[#F1F5F9] mb-1">
               <ShieldCheck className="w-4 h-4 text-[#00D4FF] flex-shrink-0" />
-              <span>Deterministic Engine</span>
+              <span>{t.nav.engineTitle}</span>
             </div>
             <p className="text-xs text-[#94A3B8] leading-relaxed">
-              Zero external AI keys. Runs locally on SQLite with deterministic symptom matching.
+              {t.nav.engineDesc}
             </p>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { RepairRecord } from '../types';
 import { fetchContributions } from '../services/api';
 import { RepairCard } from '../components/RepairCard';
 import { EmptyState } from '../components/EmptyState';
+import { useLanguage } from '../context/LanguageContext';
 
 interface MyContributionsPageProps {
   onViewRepair: (repair: RepairRecord) => void;
@@ -14,6 +15,7 @@ export const MyContributionsPage: React.FC<MyContributionsPageProps> = ({
   onViewRepair,
   onNavigateContribute,
 }) => {
+  const { t } = useLanguage();
   const [contributions, setContributions] = useState<RepairRecord[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -38,16 +40,16 @@ export const MyContributionsPage: React.FC<MyContributionsPageProps> = ({
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
-              Community Knowledge Portfolio
+              {t.contributions.badge}
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            <span className="text-xs text-[#94A3B8]">Technician Authored Only</span>
+            <span className="text-xs text-[#94A3B8]">{t.contributions.badgeAuthored}</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
-            My Contributions
+            {t.contributions.title}
           </h1>
           <p className="text-xs sm:text-sm text-[#94A3B8] mt-1">
-            Browse all technician-authored repairs saved to the local SQLite database. These records are isolated from demo data.
+            {t.contributions.description}
           </p>
         </div>
 
@@ -56,7 +58,7 @@ export const MyContributionsPage: React.FC<MyContributionsPageProps> = ({
           className="btn-primary text-xs sm:text-sm self-start md:self-auto"
         >
           <PlusCircle className="w-4 h-4" />
-          <span>New Contribution</span>
+          <span>{t.contributions.newContributionBtn}</span>
         </button>
       </div>
 
@@ -64,7 +66,7 @@ export const MyContributionsPage: React.FC<MyContributionsPageProps> = ({
         <div className="flex items-center gap-2">
           <Award className="w-4 h-4 text-emerald-400" />
           <span>
-            Displaying <strong className="text-white">{contributions.length}</strong> confirmed technician records.
+            {contributions.length} {t.common.results}
           </span>
         </div>
         <span className="text-[11px] font-mono text-[#64748B]">
@@ -79,9 +81,9 @@ export const MyContributionsPage: React.FC<MyContributionsPageProps> = ({
       ) : contributions.length === 0 ? (
         <EmptyState
           icon={Award}
-          title="No Technician Contributions Yet"
-          description="You haven't contributed any custom repair guides yet. All 14 baseline records are currently labeled as sample demonstration data."
-          actionLabel="Add First Technician Fix"
+          title={t.contributions.emptyTitle}
+          description={t.contributions.emptyDesc}
+          actionLabel={t.contributions.emptyAction}
           onAction={onNavigateContribute}
         />
       ) : (

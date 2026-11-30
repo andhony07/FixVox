@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { NavSection, RepairRecord, VoiceLanguage } from './types';
+import { NavSection, RepairRecord } from './types';
 import { isSpeechRecognitionSupported } from './services/speech';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { RepairDetailModal } from './components/RepairDetailModal';
@@ -13,9 +14,9 @@ import { ContributeRepairPage } from './pages/ContributeRepairPage';
 import { MyContributionsPage } from './pages/MyContributionsPage';
 import { SearchHistoryPage } from './pages/SearchHistoryPage';
 
-export const App: React.FC = () => {
+const AppContent: React.FC = () => {
   const [currentSection, setCurrentSection] = useState<NavSection>('home');
-  const [language, setLanguage] = useState<VoiceLanguage>('en-IN');
+  const { language, setLanguage } = useLanguage();
   const [selectedRepair, setSelectedRepair] = useState<RepairRecord | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [activeQuery, setActiveQuery] = useState<string>('');
@@ -88,7 +89,6 @@ export const App: React.FC = () => {
           {currentSection === 'voice' && (
             <VoiceAssistantPage
               initialQuery={activeQuery}
-              defaultLanguage={language}
               onViewRepair={handleViewRepair}
               onNavigateContribute={() => handleNavigate('contribute')}
             />
@@ -128,5 +128,13 @@ export const App: React.FC = () => {
         onClose={handleCloseModal}
       />
     </div>
+  );
+};
+
+export const App: React.FC = () => {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 };

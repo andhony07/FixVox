@@ -11,6 +11,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { NavSection, VoiceLanguage } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 interface HeaderProps {
   currentSection: NavSection;
@@ -22,39 +23,6 @@ interface HeaderProps {
   onNavigateHome: () => void;
 }
 
-const SECTION_TITLES: Record<NavSection, { title: string; subtitle: string; icon: React.ElementType }> = {
-  home: {
-    title: 'Dashboard Overview',
-    subtitle: 'System health & quick diagnostic actions',
-    icon: Home,
-  },
-  voice: {
-    title: 'Voice Repair Assistant',
-    subtitle: 'Dual-Engine speech recognition (en-IN & ta-IN)',
-    icon: Mic,
-  },
-  explore: {
-    title: 'Explore Knowledge Library',
-    subtitle: 'Structured SQLite technician repository',
-    icon: Wrench,
-  },
-  contribute: {
-    title: 'Contribute Repair Guide',
-    subtitle: 'Guided peer-verified technician submission',
-    icon: PlusCircle,
-  },
-  contributions: {
-    title: 'My Contributions',
-    subtitle: 'Technician-authored repair solutions',
-    icon: Award,
-  },
-  history: {
-    title: 'Search & Query History',
-    subtitle: 'Persistent SQLite query audit log',
-    icon: Clock,
-  },
-};
-
 export const Header: React.FC<HeaderProps> = ({
   currentSection,
   language,
@@ -64,7 +32,42 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleMobileMenu,
   onNavigateHome,
 }) => {
-  const currentMeta = SECTION_TITLES[currentSection] || SECTION_TITLES.home;
+  const { t } = useLanguage();
+
+  const sectionTitles: Record<NavSection, { title: string; subtitle: string; icon: React.ElementType }> = {
+    home: {
+      title: t.header.dashboardTitle,
+      subtitle: t.header.dashboardSubtitle,
+      icon: Home,
+    },
+    voice: {
+      title: t.header.voiceTitle,
+      subtitle: t.header.voiceSubtitle,
+      icon: Mic,
+    },
+    explore: {
+      title: t.header.exploreTitle,
+      subtitle: t.header.exploreSubtitle,
+      icon: Wrench,
+    },
+    contribute: {
+      title: t.header.contributeTitle,
+      subtitle: t.header.contributeSubtitle,
+      icon: PlusCircle,
+    },
+    contributions: {
+      title: t.header.contributionsTitle,
+      subtitle: t.header.contributionsSubtitle,
+      icon: Award,
+    },
+    history: {
+      title: t.header.historyTitle,
+      subtitle: t.header.historySubtitle,
+      icon: Clock,
+    },
+  };
+
+  const currentMeta = sectionTitles[currentSection] || sectionTitles.home;
   const SectionIcon = currentMeta.icon;
 
   return (
@@ -95,7 +98,7 @@ export const Header: React.FC<HeaderProps> = ({
               {currentMeta.title}
             </h1>
             <span className="text-xs font-medium bg-[#172438] text-[#94A3B8] border border-[#1E2D44] px-2 py-0.5 rounded flex-shrink-0">
-              FixVox Network
+              {t.header.networkBadge}
             </span>
           </div>
           <p className="text-[11px] text-[#64748B] truncate">
@@ -142,7 +145,7 @@ export const Header: React.FC<HeaderProps> = ({
           title={isMicAvailable ? 'Web Speech API Ready' : 'Web Speech API unavailable in this browser; text fallback active'}
         >
           {isMicAvailable ? <Mic className="w-3.5 h-3.5 flex-shrink-0" /> : <MicOff className="w-3.5 h-3.5 flex-shrink-0" />}
-          <span className="hidden sm:inline">{isMicAvailable ? 'Voice Ready' : 'Text Fallback'}</span>
+          <span className="hidden sm:inline">{isMicAvailable ? t.header.voiceReady : t.header.textFallback}</span>
         </div>
 
         {/* Mobile menu button */}

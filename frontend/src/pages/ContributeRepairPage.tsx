@@ -15,6 +15,7 @@ import {
 import { RepairCreatePayload, VoiceLanguage, RepairRecord } from '../types';
 import { createRepair } from '../services/api';
 import { FixVoxSpeechRecognizer, isSpeechRecognitionSupported } from '../services/speech';
+import { useLanguage } from '../context/LanguageContext';
 
 interface ContributeRepairPageProps {
   onSuccessNavigate: (createdRepair: RepairRecord) => void;
@@ -33,6 +34,7 @@ const CATEGORIES = [
 export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
   onSuccessNavigate,
 }) => {
+  const { t, language: globalLang } = useLanguage();
   const [step, setStep] = useState<number>(1);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -56,8 +58,21 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
   );
   const [technicianNotes, setTechnicianNotes] = useState<string>('');
   const [contributorName, setContributorName] = useState<string>('');
-  const [language, setLanguage] = useState<VoiceLanguage>('en-IN');
+  const [language, setLanguage] = useState<VoiceLanguage>(globalLang);
   const [explicitConfirmation, setExplicitConfirmation] = useState<boolean>(false);
+
+  const getCategoryLabel = (catKey: string) => {
+    switch (catKey) {
+      case 'Washing Machine': return t.home.catWashingMachine;
+      case 'Refrigerator': return t.home.catRefrigerator;
+      case 'Air Conditioner': return t.home.catAirConditioner;
+      case 'Microwave Oven': return t.home.catMicrowave;
+      case 'Water Purifier': return t.home.catWaterPurifier;
+      case 'Electric Fan': return t.home.catElectricFan;
+      case 'Other Home Appliance': return 'Other Appliance / இதர சாதனம்';
+      default: return catKey;
+    }
+  };
 
   const [isVoiceRecording, setIsVoiceRecording] = useState<boolean>(false);
 
@@ -170,28 +185,28 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
       <div>
         <div className="flex items-center gap-2 mb-1">
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#00D4FF]">
-            Technician Knowledge Contribution
+            {t.contribute.badge}
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF]" />
-          <span className="text-xs text-[#94A3B8]">Peer-Reviewed Network</span>
+          <span className="text-xs text-[#94A3B8]">{t.contribute.badgeNetwork}</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
-          Contribute Repair Knowledge
+          {t.contribute.title}
         </h1>
         <p className="text-xs sm:text-sm text-[#94A3B8] mt-1">
-          Share verified diagnostics, safety steps, and component fixes. Every contribution is saved permanently to SQLite and tagged as a technician record.
+          {t.contribute.description}
         </p>
       </div>
 
       {step < 7 && (
         <div className="flex items-center justify-between border-b border-[#1E2D44] pb-4 overflow-x-auto text-xs">
           {[
-            { num: 1, label: 'Appliance' },
-            { num: 2, label: 'Problem' },
-            { num: 3, label: 'Diagnosis' },
-            { num: 4, label: 'Procedure' },
-            { num: 5, label: 'Tools & Safety' },
-            { num: 6, label: 'Confirm' },
+            { num: 1, label: t.contribute.stepAppliance },
+            { num: 2, label: t.contribute.stepProblem },
+            { num: 3, label: t.contribute.stepDiagnosis },
+            { num: 4, label: t.contribute.stepProcedure },
+            { num: 5, label: t.contribute.stepToolsSafety },
+            { num: 6, label: t.contribute.stepConfirm },
           ].map((s) => (
             <div
               key={s.num}
@@ -233,13 +248,13 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
       {step === 1 && (
         <div className="card-base p-6 sm:p-8 space-y-6 bg-[#111B2B]">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <span>Step 1: Appliance Category & Model Details</span>
+            <span>{t.contribute.stepAppliance}</span>
           </h2>
 
           <div className="space-y-4">
             <div>
               <label className="text-xs font-mono font-bold uppercase text-[#94A3B8] block mb-2">
-                Appliance Category *
+                {t.contribute.categoryLabel} *
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {CATEGORIES.map((cat) => (
@@ -253,7 +268,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
                         : 'bg-[#172438] text-[#CBD5E1] border-[#1E2D44] hover:bg-[#1E2F4A]'
                     }`}
                   >
-                    {cat}
+                    {getCategoryLabel(cat)}
                   </button>
                 ))}
               </div>
@@ -261,26 +276,26 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
 
             <div>
               <label className="text-xs font-mono font-bold uppercase text-[#94A3B8] block mb-1">
-                Appliance / Model Name *
+                {t.contribute.applianceNameLabel} *
               </label>
               <input
                 type="text"
                 value={applianceName}
                 onChange={(e) => setApplianceName(e.target.value)}
-                placeholder="e.g. Front Load Inverter Washing Machine (8kg)"
+                placeholder={t.contribute.applianceNamePlaceholder}
                 className="input-base text-sm"
               />
             </div>
 
             <div>
               <label className="text-xs font-mono font-bold uppercase text-[#94A3B8] block mb-1">
-                Brand (Optional)
+                {t.contribute.brandLabel}
               </label>
               <input
                 type="text"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
-                placeholder="e.g. LG, Samsung, Whirlpool, Voltas, Generic"
+                placeholder={t.contribute.brandPlaceholder}
                 className="input-base text-sm"
               />
             </div>
@@ -293,7 +308,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               onClick={() => setStep(2)}
               className="btn-primary text-xs sm:text-sm"
             >
-              <span>Next: Describe Problem</span>
+              <span>{t.common.next}: {t.contribute.stepProblem}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -303,7 +318,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
       {step === 2 && (
         <div className="card-base p-6 sm:p-8 space-y-6 bg-[#111B2B]">
           <h2 className="text-lg font-bold text-white flex items-center justify-between">
-            <span>Step 2: Reported Appliance Problem & Symptoms</span>
+            <span>{t.contribute.stepProblem}</span>
             <button
               type="button"
               onClick={handleStartVoiceProblem}
@@ -314,24 +329,24 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               }`}
             >
               <Mic className="w-4 h-4" />
-              <span>{isVoiceRecording ? 'Listening...' : 'Dictate with Voice'}</span>
+              <span>{isVoiceRecording ? t.voice.listening : 'Dictate with Voice'}</span>
             </button>
           </h2>
 
           <div className="space-y-4">
             <div>
               <label className="text-xs font-mono font-bold uppercase text-[#94A3B8] block mb-1">
-                Detailed Problem Description *
+                {t.contribute.problemLabel} *
               </label>
               <textarea
                 rows={3}
                 value={reportedProblem}
                 onChange={(e) => setReportedProblem(e.target.value)}
-                placeholder="e.g. Washing machine motor runs during wash, but drum fails to drain water before the spin cycle. OE error appears."
+                placeholder={t.contribute.problemPlaceholder}
                 className="input-base text-sm resize-none"
               />
               <p className="text-[11px] text-[#64748B] mt-1">
-                Be specific about sounds, display codes, and mechanical behavior.
+                {t.contribute.problemHint}
               </p>
             </div>
 
@@ -359,7 +374,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
                   className="btn-secondary text-xs px-3"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>Add</span>
+                  <span>+ Add</span>
                 </button>
               </div>
 
@@ -390,7 +405,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               className="btn-secondary text-xs sm:text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back</span>
+              <span>{t.common.back}</span>
             </button>
             <button
               type="button"
@@ -398,7 +413,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               onClick={() => setStep(3)}
               className="btn-primary text-xs sm:text-sm"
             >
-              <span>Next: Diagnosis</span>
+              <span>{t.common.next}: {t.contribute.stepDiagnosis}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -408,23 +423,23 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
       {step === 3 && (
         <div className="card-base p-6 sm:p-8 space-y-6 bg-[#111B2B]">
           <h2 className="text-lg font-bold text-white">
-            Step 3: Root Cause & Possible Diagnosis
+            {t.contribute.stepDiagnosis}
           </h2>
 
           <div className="space-y-4">
             <div>
               <label className="text-xs font-mono font-bold uppercase text-[#94A3B8] block mb-1">
-                Root Cause & Probable Diagnosis *
+                {t.contribute.diagnosisLabel} *
               </label>
               <textarea
                 rows={3}
                 value={diagnosis}
                 onChange={(e) => setDiagnosis(e.target.value)}
-                placeholder="e.g. Drain pump coin trap/lint filter choked by coins/pins, or pump impeller seized by foreign debris."
+                placeholder={t.contribute.diagnosisPlaceholder}
                 className="input-base text-sm resize-none"
               />
               <p className="text-[11px] text-[#64748B] mt-1">
-                Explain the technical cause so technicians can quickly verify before replacing components.
+                {t.contribute.diagnosisHint}
               </p>
             </div>
           </div>
@@ -436,7 +451,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               className="btn-secondary text-xs sm:text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back</span>
+              <span>{t.common.back}</span>
             </button>
             <button
               type="button"
@@ -444,7 +459,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               onClick={() => setStep(4)}
               className="btn-primary text-xs sm:text-sm"
             >
-              <span>Next: Repair Procedure</span>
+              <span>{t.common.next}: {t.contribute.stepProcedure}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -454,9 +469,9 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
       {step === 4 && (
         <div className="card-base p-6 sm:p-8 space-y-6 bg-[#111B2B]">
           <h2 className="text-lg font-bold text-white flex items-center justify-between">
-            <span>Step 4: Step-by-Step Repair Instructions</span>
+            <span>{t.contribute.stepProcedure}</span>
             <span className="text-xs font-mono text-[#00D4FF]">
-              {repairSteps.length} step(s) added
+              {repairSteps.length} {t.common.steps}
             </span>
           </h2>
 
@@ -487,7 +502,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
 
             <div className="pt-2">
               <label className="text-xs font-mono font-bold uppercase text-[#94A3B8] block mb-1">
-                Add Next Step
+                {t.contribute.procedureLabel}
               </label>
               <div className="flex gap-2">
                 <input
@@ -500,7 +515,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
                       handleAddStep();
                     }
                   }}
-                  placeholder="e.g. Clean coins and lint from filter mesh, and test impeller spins freely..."
+                  placeholder={t.contribute.stepPlaceholder}
                   className="input-base text-xs sm:text-sm"
                 />
                 <button
@@ -509,7 +524,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
                   className="btn-secondary text-xs px-4"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>Add Step</span>
+                  <span>{t.contribute.addStepBtn}</span>
                 </button>
               </div>
             </div>
@@ -522,7 +537,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               className="btn-secondary text-xs sm:text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back</span>
+              <span>{t.common.back}</span>
             </button>
             <button
               type="button"
@@ -530,7 +545,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               onClick={() => setStep(5)}
               className="btn-primary text-xs sm:text-sm"
             >
-              <span>Next: Tools & Safety</span>
+              <span>{t.common.next}: {t.contribute.stepToolsSafety}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -540,27 +555,27 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
       {step === 5 && (
         <div className="card-base p-6 sm:p-8 space-y-6 bg-[#111B2B]">
           <h2 className="text-lg font-bold text-white">
-            Step 5: Tools, Safety Warnings & Notes
+            {t.contribute.stepToolsSafety}
           </h2>
 
           <div className="space-y-4">
             <div>
               <label className="text-xs font-mono font-bold uppercase text-amber-400 flex items-center gap-1.5 mb-1">
                 <ShieldAlert className="w-4 h-4" />
-                <span>Mandatory Safety Warnings * (Required)</span>
+                <span>{t.contribute.safetyLabel} *</span>
               </label>
               <textarea
                 rows={2}
                 value={safetyWarnings}
                 onChange={(e) => setSafetyWarnings(e.target.value)}
-                placeholder="e.g. ELECTRICAL HAZARD: Disconnect 230V mains plug before opening filter housing..."
+                placeholder={t.contribute.safetyPlaceholder}
                 className="input-base text-sm resize-none border-amber-900/60 focus:border-amber-500"
               />
             </div>
 
             <div>
               <label className="text-xs font-mono font-bold uppercase text-[#94A3B8] block mb-1">
-                Required Tools
+                {t.contribute.toolsLabel}
               </label>
               <div className="flex gap-2 mb-2">
                 <input
@@ -573,7 +588,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
                       handleAddTool();
                     }
                   }}
-                  placeholder="e.g. Multimeter, Pliers, Drain tray"
+                  placeholder={t.contribute.toolsPlaceholder}
                   className="input-base text-xs sm:text-sm"
                 />
                 <button
@@ -582,17 +597,17 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
                   className="btn-secondary text-xs px-3"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>Add Tool</span>
+                  <span>+ Tool</span>
                 </button>
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {tools.map((t, idx) => (
+                {tools.map((tItem, idx) => (
                   <span
                     key={idx}
                     className="text-xs bg-[#172438] border border-[#1E2D44] text-[#CBD5E1] px-2.5 py-1 rounded-lg flex items-center gap-1.5"
                   >
-                    <span>{t}</span>
+                    <span>{tItem}</span>
                     <button
                       type="button"
                       onClick={() => handleRemoveTool(idx)}
@@ -608,7 +623,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-mono font-bold uppercase text-[#94A3B8] block mb-1">
-                  Technician Pro-Tip (Optional)
+                  Technician Pro-Tip
                 </label>
                 <textarea
                   rows={2}
@@ -621,13 +636,13 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
 
               <div>
                 <label className="text-xs font-mono font-bold uppercase text-[#94A3B8] block mb-1">
-                  Your Name / Workshop Alias
+                  {t.contribute.authorNameLabel}
                 </label>
                 <input
                   type="text"
                   value={contributorName}
                   onChange={(e) => setContributorName(e.target.value)}
-                  placeholder="e.g. Murugan K. (Senior Appliance Tech)"
+                  placeholder={t.contribute.authorPlaceholder}
                   className="input-base text-xs sm:text-sm"
                 />
                 <div className="mt-2 flex items-center gap-2">
@@ -662,7 +677,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               className="btn-secondary text-xs sm:text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back</span>
+              <span>{t.common.back}</span>
             </button>
             <button
               type="button"
@@ -670,7 +685,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               onClick={() => setStep(6)}
               className="btn-primary text-xs sm:text-sm"
             >
-              <span>Review Generated Record</span>
+              <span>{t.common.next}: {t.contribute.stepConfirm}</span>
               <Eye className="w-4 h-4" />
             </button>
           </div>
@@ -681,7 +696,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
         <div className="card-base p-6 sm:p-8 space-y-6 bg-[#111B2B]">
           <div className="flex items-center justify-between border-b border-[#1E2D44] pb-3">
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <span>Step 6: Review Generated Repair Record</span>
+              <span>{t.contribute.stepConfirm}</span>
             </h2>
             <span className="text-xs bg-emerald-950 text-emerald-400 border border-emerald-500/40 px-2.5 py-1 rounded font-semibold">
               Ready for Confirmation
@@ -706,26 +721,26 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
             <h3 className="text-lg font-bold text-white">{applianceName}</h3>
 
             <div className="space-y-1">
-              <div className="text-[11px] font-mono text-[#94A3B8] uppercase">Reported Problem</div>
+              <div className="text-[11px] font-mono text-[#94A3B8] uppercase">{t.contribute.problemLabel}</div>
               <p className="text-xs sm:text-sm text-[#CBD5E1]">{reportedProblem}</p>
             </div>
 
             <div className="space-y-1">
-              <div className="text-[11px] font-mono text-[#00D4FF] uppercase">Probable Diagnosis</div>
+              <div className="text-[11px] font-mono text-[#00D4FF] uppercase">{t.contribute.diagnosisLabel}</div>
               <p className="text-xs sm:text-sm text-white font-medium">{diagnosis}</p>
             </div>
 
             <div className="bg-[#2A1A08] border border-[#8A4B08] rounded-xl p-3 text-xs text-[#FDE68A]">
               <div className="font-bold text-white mb-0.5 flex items-center gap-1.5">
                 <ShieldAlert className="w-3.5 h-3.5 text-[#F59E0B]" />
-                <span>SAFETY PROTOCOL</span>
+                <span>{t.modal.safetyPrecautions}</span>
               </div>
               <div>{safetyWarnings}</div>
             </div>
 
             <div className="space-y-1.5">
               <div className="text-[11px] font-mono text-[#94A3B8] uppercase">
-                Repair Steps ({repairSteps.length})
+                {t.common.steps} ({repairSteps.length})
               </div>
               <ol className="list-decimal list-inside space-y-1 text-xs text-[#CBD5E1]">
                 {repairSteps.map((st, i) => (
@@ -736,9 +751,9 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
 
             {tools.length > 0 && (
               <div className="flex flex-wrap gap-1.5 pt-2">
-                {tools.map((t, i) => (
+                {tools.map((tItem, i) => (
                   <span key={i} className="text-[11px] bg-[#172438] text-[#94A3B8] px-2 py-0.5 rounded">
-                    🛠️ {t}
+                    🛠️ {tItem}
                   </span>
                 ))}
               </div>
@@ -754,8 +769,8 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
                 className="mt-1 w-4 h-4 rounded text-[#00D4FF] bg-[#111B2B] border-[#1E2D44] focus:ring-[#00D4FF]"
               />
               <div className="text-xs text-[#F1F5F9] leading-relaxed">
-                <span className="font-bold text-white">Explicit Confirmation: </span>
-                I confirm that I have verified these diagnostic steps and safety warnings for electrical compliance. I authorize FixVox to publish this record to the community repair database.
+                <span className="font-bold text-white">Confirmation: </span>
+                {t.contribute.confirmReviewDesc}
               </div>
             </label>
           </div>
@@ -767,7 +782,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               className="btn-secondary text-xs sm:text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back</span>
+              <span>{t.common.back}</span>
             </button>
             <button
               type="button"
@@ -776,7 +791,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               className="btn-primary text-xs sm:text-sm py-3 px-6"
             >
               <Send className="w-4 h-4" />
-              <span>{isSubmitting ? 'Saving to Database...' : 'Confirm & Publish Record'}</span>
+              <span>{isSubmitting ? t.common.submitting : t.contribute.finalSubmitBtn}</span>
             </button>
           </div>
         </div>
@@ -789,12 +804,11 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
           </div>
 
           <h2 className="text-xl sm:text-2xl font-extrabold text-white">
-            Repair Record Confirmed & Published!
+            {t.contribute.successTitle}
           </h2>
 
           <p className="text-xs sm:text-sm text-[#94A3B8] max-w-md mx-auto leading-relaxed">
-            Record <span className="text-[#00D4FF] font-mono font-bold">#{createdRecord.id}</span> for{' '}
-            <strong className="text-white">{createdRecord.appliance_name}</strong> is now live in the FixVox knowledge library and searchable via voice and text queries.
+            Record <span className="text-[#00D4FF] font-mono font-bold">#{createdRecord.id}</span> ({createdRecord.appliance_name}) {t.contribute.successDesc}
           </p>
 
           <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
@@ -802,7 +816,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               onClick={() => onSuccessNavigate(createdRecord)}
               className="btn-primary text-xs sm:text-sm"
             >
-              <span>View in Explore Repairs</span>
+              <span>{t.contribute.viewInExploreBtn}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -816,7 +830,7 @@ export const ContributeRepairPage: React.FC<ContributeRepairPageProps> = ({
               }}
               className="btn-secondary text-xs sm:text-sm"
             >
-              <span>Contribute Another Fix</span>
+              <span>+ {t.contributions.newContributionBtn}</span>
             </button>
           </div>
         </div>

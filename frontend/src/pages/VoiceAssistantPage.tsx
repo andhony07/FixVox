@@ -30,6 +30,7 @@ import { WaveformVisualizer } from '../components/WaveformVisualizer';
 import { SpeechStateBadge } from '../components/SpeechStateBadge';
 import { RepairCard } from '../components/RepairCard';
 import { SafetyBanner } from '../components/SafetyBanner';
+import { useLanguage } from '../context/LanguageContext';
 
 interface VoiceAssistantPageProps {
   initialQuery?: string;
@@ -73,11 +74,11 @@ const PRESET_QUERIES = [
 
 export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
   initialQuery = '',
-  defaultLanguage = 'en-IN',
+  defaultLanguage,
   onViewRepair,
   onNavigateContribute,
 }) => {
-  const [language, setLanguage] = useState<VoiceLanguage>(defaultLanguage);
+  const { language, setLanguage, t } = useLanguage();
   const [speechState, setSpeechState] = useState<SpeechState>('idle');
   const [transcript, setTranscript] = useState<string>(initialQuery);
   const [interimText, setInterimText] = useState<string>('');
@@ -224,15 +225,15 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#00D4FF] bg-[#00D4FF]/10 px-2 py-0.5 rounded border border-[#00D4FF]/25">
-              Core Voice Interface
+              {t.voice.badgeCore}
             </span>
-            <span className="text-xs text-[#94A3B8]">en-IN & ta-IN Dual Engine</span>
+            <span className="text-xs text-[#94A3B8]">{t.voice.badgeDual}</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
-            Voice Repair Assistant
+            {t.voice.title}
           </h1>
           <p className="text-sm sm:text-base text-[#94A3B8] mt-1.5 leading-relaxed">
-            Describe what is broken. FixVox identifies the appliance, isolates symptoms, and reads diagnostic steps aloud.
+            {t.voice.description}
           </p>
         </div>
 
@@ -270,10 +271,10 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
             <Info className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
             <div className="space-y-1">
               <h4 className="font-bold text-sm text-white">
-                Web Speech API is not natively supported in this browser
+                {t.voice.micNotSupportedTitle}
               </h4>
               <p className="text-xs text-[#94A3B8] leading-relaxed">
-                Google Chrome, Microsoft Edge, and modern Chromium browsers provide full Web Speech recognition. All text-based diagnosis and SQLite repair searching remain 100% functional below.
+                {t.voice.micNotSupportedDesc}
               </p>
             </div>
           </div>
@@ -286,10 +287,10 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
             <AlertTriangle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
             <div className="space-y-1">
               <h4 className="font-bold text-sm text-white">
-                Microphone Access Denied by Browser
+                {t.voice.permissionDeniedTitle}
               </h4>
               <p className="text-xs leading-relaxed text-[#FECACA]">
-                To enable voice input: click the lock/site settings icon in your browser URL bar, change "Microphone" to "Allow", and refresh. You can also type your problem in the text box below.
+                {t.voice.permissionDeniedDesc}
               </p>
             </div>
           </div>
@@ -320,12 +321,12 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
 
           <div className="text-center">
             <p className="text-sm font-bold text-white">
-              {speechState === 'listening' ? 'Listening to your voice...' : 'Click to Speak Appliance Symptoms'}
+              {speechState === 'listening' ? t.voice.listening : t.voice.clickToSpeak}
             </p>
             <p className="text-xs text-[#94A3B8] mt-0.5">
               {speechState === 'listening'
-                ? 'Speak clearly in English or Tamil. Click the red button to finish.'
-                : 'Or type/edit your problem in the input box below.'}
+                ? t.voice.speakClearly
+                : t.voice.typeProblemHint}
             </p>
           </div>
         </div>
@@ -338,8 +339,8 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
 
         <div className="space-y-2">
           <label className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8] flex items-center justify-between">
-            <span>Recognized Speech / Problem Description</span>
-            <span className="text-xs font-normal text-[#94A3B8]">Editable before submission</span>
+            <span>{t.voice.recognizedLabel}</span>
+            <span className="text-xs font-normal text-[#94A3B8]">{t.voice.editableHint}</span>
           </label>
 
           <div className="relative">
@@ -347,7 +348,7 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
               rows={3}
               value={transcript}
               onChange={(e) => setTranscript(e.target.value)}
-              placeholder="e.g. My washing machine is running, but water is not draining..."
+              placeholder={t.voice.textareaPlaceholder}
               className="input-base text-sm sm:text-base resize-none pr-10 leading-relaxed"
             />
           </div>
@@ -360,16 +361,16 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
                 className="btn-primary text-xs sm:text-sm"
               >
                 <Search className="w-4 h-4" />
-                <span>{isSearching ? 'Diagnosing...' : 'Search Fix Knowledge'}</span>
+                <span>{isSearching ? t.voice.analyzingBtn : t.voice.analyzeBtn}</span>
               </button>
 
               <button
                 onClick={handleClear}
                 className="btn-secondary text-xs sm:text-sm"
-                title="Clear input"
+                title={t.voice.clearBtn}
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Clear</span>
+                <span>{t.voice.clearBtn}</span>
               </button>
             </div>
 
@@ -384,7 +385,7 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
                 title="Read spoken diagnosis aloud"
               >
                 {isSpeakingResult ? <VolumeX className="w-4 h-4 animate-pulse" /> : <Volume2 className="w-4 h-4" />}
-                <span>{isSpeakingResult ? 'Stop Speech' : 'Replay Spoken Response'}</span>
+                <span>{isSpeakingResult ? t.voice.readoutStop : t.voice.readoutSpoken}</span>
               </button>
             )}
           </div>
@@ -400,7 +401,7 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
         <div className="pt-2 border-t border-[#1E2D44]">
           <div className="text-[11px] font-mono uppercase tracking-wider text-[#64748B] mb-2 flex items-center gap-1">
             <Sparkles className="w-3 h-3 text-[#00D4FF]" />
-            <span>Quick Demonstration Presets (Click to Test)</span>
+            <span>{t.voice.presetsLabel}</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {PRESET_QUERIES.map((p, idx) => (
@@ -425,18 +426,18 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
                   <CheckCircle className="w-4 h-4" />
                 </span>
                 <h3 className="text-sm font-bold text-white tracking-wide">
-                  Deterministic Query Extraction
+                  {t.voice.resultsTitle}
                 </h3>
               </div>
               <span className="text-xs font-semibold text-[#00D4FF] bg-[#00D4FF]/10 px-2 py-0.5 rounded border border-[#00D4FF]/30">
-                {searchResponse.count} Match{searchResponse.count === 1 ? '' : 'es'} Found
+                {searchResponse.count} {searchResponse.count === 1 ? t.voice.solutionFound : t.voice.solutionsFound}
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               <div className="bg-[#172438] p-3.5 rounded-xl border border-[#1E2D44]">
                 <div className="text-xs font-semibold text-[#94A3B8] mb-1">
-                  Identified Appliance
+                  {t.voice.detectedCategory}
                 </div>
                 <div className="text-sm font-bold text-[#00D4FF]">
                   {searchResponse.detected_category || 'General / Unclassified'}
@@ -445,18 +446,18 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
 
               <div className="bg-[#172438] p-3.5 rounded-xl border border-[#1E2D44]">
                 <div className="text-xs font-semibold text-[#94A3B8] mb-1">
-                  Identified Symptoms
+                  {t.voice.matchedSymptoms}
                 </div>
                 <div className="text-sm font-semibold text-white">
                   {searchResponse.detected_symptoms.length > 0
                     ? searchResponse.detected_symptoms.join(', ')
-                    : 'Broad symptom query'}
+                    : '—'}
                 </div>
               </div>
 
               <div className="bg-[#172438] p-3.5 rounded-xl border border-[#1E2D44]">
                 <div className="text-xs font-semibold text-[#94A3B8] mb-1">
-                  Extracted Keywords
+                  {t.voice.matchedKeywords}
                 </div>
                 <div className="text-sm text-[#CBD5E1] truncate font-mono">
                   {searchResponse.extracted_keywords.length > 0
@@ -471,7 +472,7 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
                 <Volume2 className="w-5 h-5 text-[#00D4FF] flex-shrink-0 mt-0.5" />
                 <div className="space-y-1 flex-1">
                   <div className="text-xs font-bold uppercase tracking-wider text-[#00D4FF]">
-                    Spoken Diagnostic Summary
+                    {t.voice.readoutSpoken}
                   </div>
                   <p className="text-sm sm:text-base text-white italic leading-relaxed">
                     "{searchResponse.spoken_response}"
@@ -484,19 +485,20 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
           <div>
             <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
               <Wrench className="w-5 h-5 text-[#00D4FF]" />
-              <span>Matching Repair Solutions ({searchResponse.results.length})</span>
+              <span>{t.voice.resultsTitle} ({searchResponse.results.length})</span>
             </h3>
 
             {searchResponse.results.length === 0 ? (
               <div className="card-base p-8 text-center space-y-3">
+                <h4 className="font-bold text-sm text-white">{t.voice.noSolutionTitle}</h4>
                 <p className="text-sm text-[#94A3B8]">
-                  No matching repair records found for this specific symptom in the SQLite database.
+                  {t.voice.noSolutionDesc}
                 </p>
                 <button
                   onClick={onNavigateContribute}
                   className="btn-primary text-xs"
                 >
-                  Contribute This Fix to the Network
+                  {t.voice.contributePromptBtn}
                 </button>
               </div>
             ) : (

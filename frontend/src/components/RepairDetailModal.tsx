@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { RepairRecord } from '../types';
 import { speakText, stopSpeaking } from '../services/speech';
+import { useLanguage } from '../context/LanguageContext';
 
 interface RepairDetailModalProps {
   repair: RepairRecord | null;
@@ -20,6 +21,7 @@ interface RepairDetailModalProps {
 }
 
 export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, onClose }) => {
+  const { t } = useLanguage();
   const [isSpeakingAll, setIsSpeakingAll] = useState(false);
   const [activeSpeakingStep, setActiveSpeakingStep] = useState<number | null>(null);
 
@@ -76,12 +78,12 @@ export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, on
               {isSample ? (
                 <span className="text-[11px] font-medium text-[#94A3B8] bg-[#172438] px-2 py-0.5 rounded border border-[#1E2D44] flex items-center gap-1">
                   <Tag className="w-3 h-3 text-[#64748B]" />
-                  Demonstration Dataset
+                  {t.modal.demoBadge}
                 </span>
               ) : (
                 <span className="text-[11px] font-semibold text-emerald-400 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/40 flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                  Technician Contributed
+                  {t.modal.techBadge}
                 </span>
               )}
             </div>
@@ -98,10 +100,10 @@ export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, on
                   ? 'bg-[#00D4FF] text-[#080D18]'
                   : 'bg-[#172438] text-[#00D4FF] hover:bg-[#00D4FF]/20 border border-[#00D4FF]/30'
               }`}
-              title="Listen to full diagnostic overview"
+              title={t.modal.readoutAll}
             >
               {isSpeakingAll ? <VolumeX className="w-4 h-4 animate-pulse" /> : <Volume2 className="w-4 h-4" />}
-              <span>{isSpeakingAll ? 'Stop Speech' : 'Listen'}</span>
+              <span>{isSpeakingAll ? t.modal.stopReadout : t.modal.readoutAll}</span>
             </button>
 
             <button
@@ -110,7 +112,7 @@ export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, on
                 onClose();
               }}
               className="p-2 rounded-lg bg-[#172438] text-[#94A3B8] hover:text-white hover:bg-[#1E2F4A] transition-colors"
-              aria-label="Close modal"
+              aria-label={t.modal.closeGuide}
             >
               <X className="w-5 h-5" />
             </button>
@@ -123,7 +125,7 @@ export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, on
               <Zap className="w-5 h-5 text-[#F59E0B] flex-shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-bold text-sm text-white mb-1">
-                  MANDATORY SAFETY PROTOCOL
+                  {t.modal.safetyPrecautions}
                 </h4>
                 <p className="text-xs sm:text-sm text-[#FDE68A] leading-relaxed">
                   {repair.safety_warnings}
@@ -134,7 +136,7 @@ export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, on
 
           <div className="bg-[#172438] border border-[#1E2D44] rounded-xl p-5">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
-              Reported Problem Description
+              {t.modal.reportedProblem}
             </h4>
             <p className="text-base font-semibold text-white mb-3.5 leading-relaxed">
               {repair.reported_problem}
@@ -161,7 +163,7 @@ export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, on
 
           <div className="bg-[#00D4FF]/10 border border-[#00D4FF]/30 rounded-xl p-5">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[#00D4FF] mb-1.5">
-              Probable Root Cause & Diagnosis
+              {t.modal.probableDiagnosis}
             </h4>
             <p className="text-sm sm:text-base text-white font-medium leading-relaxed">
               {repair.possible_diagnosis}
@@ -172,10 +174,10 @@ export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, on
             <div className="flex items-center justify-between mb-3">
               <h4 className="text-base font-bold text-white flex items-center gap-2">
                 <ListOrdered className="w-4 h-4 text-[#00D4FF]" />
-                <span>Step-by-Step Repair Instructions</span>
+                <span>{t.modal.instructions}</span>
               </h4>
               <span className="text-xs text-[#94A3B8]">
-                {repair.repair_steps.length} sequential steps
+                {repair.repair_steps.length} {t.common.steps}
               </span>
             </div>
 
@@ -200,7 +202,7 @@ export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, on
                           ? 'bg-[#00D4FF] text-[#080D18] border-[#00D4FF]'
                           : 'bg-[#111B2B] text-[#94A3B8] hover:text-white border-[#1E2D44]'
                       }`}
-                      title="Speak this step"
+                      title={t.modal.listenStep}
                     >
                       <Volume2 className="w-3.5 h-3.5" />
                     </button>
@@ -214,7 +216,7 @@ export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, on
             <div>
               <h4 className="text-sm font-bold text-white flex items-center gap-2 mb-2.5">
                 <Wrench className="w-4 h-4 text-[#3688FF]" />
-                <span>Required Tools & Equipment</span>
+                <span>{t.modal.requiredTools}</span>
               </h4>
               <div className="flex flex-wrap gap-2">
                 {repair.required_tools.map((tool, idx) => (

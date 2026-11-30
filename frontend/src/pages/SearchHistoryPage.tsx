@@ -3,6 +3,7 @@ import { Clock, ArrowRight, RotateCcw, Info } from 'lucide-react';
 import { SearchHistoryItem } from '../types';
 import { fetchSearchHistory } from '../services/api';
 import { EmptyState } from '../components/EmptyState';
+import { useLanguage } from '../context/LanguageContext';
 
 interface SearchHistoryPageProps {
   onRepeatSearch: (query: string) => void;
@@ -11,6 +12,7 @@ interface SearchHistoryPageProps {
 export const SearchHistoryPage: React.FC<SearchHistoryPageProps> = ({
   onRepeatSearch,
 }) => {
+  const { t } = useLanguage();
   const [history, setHistory] = useState<SearchHistoryItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -36,16 +38,16 @@ export const SearchHistoryPage: React.FC<SearchHistoryPageProps> = ({
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#3688FF]">
-              Persistent Query Audit Log
+              {t.history.badge}
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#3688FF]" />
-            <span className="text-xs text-[#94A3B8]">SQLite `search_history` Table</span>
+            <span className="text-xs text-[#94A3B8]">{t.history.badgeTable}</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
-            Search History
+            {t.history.title}
           </h1>
           <p className="text-xs sm:text-sm text-[#94A3B8] mt-1">
-            Every spoken voice query and text search is indexed with timestamp, detected category, and match count.
+            {t.history.description}
           </p>
         </div>
 
@@ -54,7 +56,7 @@ export const SearchHistoryPage: React.FC<SearchHistoryPageProps> = ({
           className="btn-secondary text-xs sm:text-sm self-start md:self-auto"
         >
           <RotateCcw className="w-4 h-4" />
-          <span>Refresh History</span>
+          <span>{t.history.refreshBtn}</span>
         </button>
       </div>
 
@@ -72,16 +74,16 @@ export const SearchHistoryPage: React.FC<SearchHistoryPageProps> = ({
       ) : history.length === 0 ? (
         <EmptyState
           icon={Clock}
-          title="No Queries Logged Yet"
-          description="Speak or type a repair problem in the Voice Assistant to populate your search history log."
+          title={t.history.emptyTitle}
+          description={t.history.emptyDesc}
         />
       ) : (
         <div className="card-base bg-[#111B2B] border-[#1E2D44] overflow-hidden">
           <div className="p-4 border-b border-[#1E2D44] flex items-center justify-between text-xs text-[#94A3B8]">
             <span className="font-mono uppercase font-semibold">
-              Logged Queries ({history.length})
+              {t.history.title} ({history.length})
             </span>
-            <span>Click any query to repeat search</span>
+            <span>{t.history.repeatAction}</span>
           </div>
 
           <div className="divide-y divide-[#1E2D44]">
@@ -124,14 +126,14 @@ export const SearchHistoryPage: React.FC<SearchHistoryPageProps> = ({
                       {item.match_count}
                     </div>
                     <div className="text-[10px] text-[#64748B] uppercase font-mono">
-                      Matches
+                      {t.history.colMatches}
                     </div>
                   </div>
 
                   <button
                     type="button"
                     className="p-2 rounded-lg bg-[#172438] text-[#94A3B8] group-hover:text-[#00D4FF] group-hover:bg-[#00D4FF]/10 transition-colors"
-                    title="Repeat this query"
+                    title={t.history.repeatAction}
                   >
                     <ArrowRight className="w-4 h-4" />
                   </button>

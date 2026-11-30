@@ -127,8 +127,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           {/* Navigation Items */}
           <div className="space-y-1.5">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#64748B] px-3 mb-2.5">
-              Navigation
+            <div className="text-[11px] font-bold uppercase tracking-widest text-[#64748B] px-3 mb-2 flex items-center justify-between">
+              <span>Main Menu</span>
+              <span className="text-[10px] font-mono text-[#475569]">LOCAL</span>
             </div>
 
             {navItems.map((item) => {
@@ -138,32 +139,36 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition-all group ${
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-all group ${
                     isActive
-                      ? 'bg-[#172438] text-white border border-[#00D4FF]/40 shadow-sm'
-                      : 'text-[#94A3B8] hover:text-white hover:bg-[#111B2B] border border-transparent'
+                      ? 'bg-[#172438] text-white border border-[#00D4FF]/40 shadow-md shadow-[#00D4FF]/5 font-semibold'
+                      : 'text-[#CBD5E1] hover:text-white hover:bg-[#111B2B] border border-transparent hover:border-[#1E2D44] font-medium'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
                       className={`p-2 rounded-lg transition-colors flex-shrink-0 ${
                         isActive
-                          ? 'bg-[#00D4FF]/20 text-[#00D4FF]'
+                          ? 'bg-[#00D4FF]/20 text-[#00D4FF] border border-[#00D4FF]/30'
                           : item.highlight
-                          ? 'bg-[#3688FF]/15 text-[#3688FF] group-hover:text-[#00D4FF]'
-                          : 'bg-[#111B2B] text-[#94A3B8] group-hover:text-white'
+                          ? 'bg-[#3688FF]/15 text-[#3688FF] group-hover:text-[#00D4FF] group-hover:bg-[#00D4FF]/10'
+                          : 'bg-[#111B2B] text-[#94A3B8] group-hover:text-white group-hover:bg-[#172438]'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
                     </div>
-                    <span className="text-sm font-semibold truncate flex items-center gap-1.5">
+                    <span className="text-sm truncate flex items-center gap-1.5">
                       {item.label}
                       {item.highlight && (
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-pulse flex-shrink-0" />
                       )}
                     </span>
                   </div>
-                  {isActive && <ChevronRight className="w-4 h-4 text-[#00D4FF] flex-shrink-0 ml-1" />}
+                  {isActive ? (
+                    <ChevronRight className="w-4 h-4 text-[#00D4FF] flex-shrink-0 ml-1" />
+                  ) : (
+                    <ChevronRight className="w-3.5 h-3.5 text-[#475569] opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 ml-1" />
+                  )}
                 </button>
               );
             })}

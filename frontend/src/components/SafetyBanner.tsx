@@ -35,18 +35,18 @@ export const SafetyBanner: React.FC<SafetyBannerProps> = ({ compact = false }) =
           <p className="text-sm text-[#E2D9C8] leading-relaxed">
             Never open or service any appliance while it is connected to a live electrical supply. Always pull the 230V mains plug and confirm zero current.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs text-[#CBD5E1]">
-            <div className="flex items-center gap-2.5 bg-[#0B0906] px-3 py-2 rounded-lg border border-[#8A4B08]/30 min-w-0">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs">
+            <div className="flex items-center gap-2.5 bg-[#0B0906] px-3 py-2 rounded-lg border border-[#8A4B08]/40 min-w-0">
               <Zap className="w-4 h-4 text-[#F59E0B] flex-shrink-0" />
-              <span className="text-xs font-medium text-slate-200 truncate">Microwave capacitors hold lethal charge</span>
+              <span className="text-xs font-medium text-amber-200/90 leading-tight">Microwave capacitors hold lethal charge</span>
             </div>
-            <div className="flex items-center gap-2.5 bg-[#0B0906] px-3 py-2 rounded-lg border border-[#8A4B08]/30 min-w-0">
+            <div className="flex items-center gap-2.5 bg-[#0B0906] px-3 py-2 rounded-lg border border-[#8A4B08]/40 min-w-0">
               <ShieldCheck className="w-4 h-4 text-[#00D4FF] flex-shrink-0" />
-              <span className="text-xs font-medium text-slate-200 truncate">Refrigerants require HVAC gear</span>
+              <span className="text-xs font-medium text-cyan-200/90 leading-tight">Refrigerants require HVAC gear</span>
             </div>
-            <div className="flex items-center gap-2.5 bg-[#0B0906] px-3 py-2 rounded-lg border border-[#8A4B08]/30 min-w-0">
+            <div className="flex items-center gap-2.5 bg-[#0B0906] px-3 py-2 rounded-lg border border-[#8A4B08]/40 min-w-0">
               <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0" />
-              <span className="text-xs font-medium text-slate-200 truncate">Community guides are advisory</span>
+              <span className="text-xs font-medium text-amber-200/90 leading-tight">Community guides are advisory</span>
             </div>
           </div>
         </div>

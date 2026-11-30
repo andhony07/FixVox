@@ -68,17 +68,17 @@ export const Header: React.FC<HeaderProps> = ({
   const SectionIcon = currentMeta.icon;
 
   return (
-    <header className="sticky top-0 z-30 bg-[#080D18]/90 backdrop-blur-md border-b border-[#1E2D44] px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between min-h-[64px]">
+    <header className="sticky top-0 z-30 bg-[#080D18]/95 backdrop-blur-md border-b border-[#1E2D44] px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between min-h-[60px] sm:min-h-[64px]">
       {/* Mobile Branding (Visible only on <lg) */}
-      <div className="flex lg:hidden items-center gap-2.5 cursor-pointer select-none" onClick={onNavigateHome}>
-        <div className="w-8 h-8 rounded-lg bg-[#111B2B] border border-[#1E2D44] flex items-center justify-center p-1 shadow-sm flex-shrink-0">
+      <div className="flex lg:hidden items-center gap-2 cursor-pointer select-none min-w-0" onClick={onNavigateHome}>
+        <div className="w-8 h-8 rounded-lg bg-[#111B2B] border border-[#1E2D44] flex items-center justify-center p-1.5 shadow-sm flex-shrink-0">
           <img src="/logo.svg" alt="FixVox Logo" className="w-full h-full object-contain" />
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 min-w-0">
           <span className="font-extrabold text-base tracking-tight text-white flex items-center">
             Fix<span className="text-[#00D4FF]">Vox</span>
           </span>
-          <span className="text-[11px] font-mono font-semibold bg-[#00D4FF]/10 text-[#00D4FF] border border-[#00D4FF]/30 px-1.5 py-0.5 rounded">
+          <span className="text-[10px] font-mono font-semibold bg-[#00D4FF]/10 text-[#00D4FF] border border-[#00D4FF]/30 px-1 py-0.2 rounded">
             v2.0
           </span>
         </div>
@@ -105,7 +105,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Controls: Language + Mic Status + Mobile Toggle */}
-      <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
         {/* Language switcher */}
         <div className="flex items-center bg-[#111B2B] border border-[#1E2D44] rounded-lg p-0.5 text-xs font-semibold">
           <button
@@ -134,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Microphone status pill */}
         <div
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium ${
+          className={`flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg border text-xs font-medium ${
             isMicAvailable
               ? 'bg-[#00D4FF]/10 text-[#00D4FF] border-[#00D4FF]/30'
               : 'bg-amber-950/30 text-amber-400 border-amber-800/40'

@@ -83,8 +83,8 @@ export const RepairCard: React.FC<RepairCardProps> = ({
         </p>
 
         {/* Probable Diagnosis Box */}
-        <div className="bg-[#172438] border border-[#1E2D44] rounded-xl p-3.5 mb-3.5 min-w-0">
-          <div className="text-xs font-semibold text-[#00D4FF] uppercase tracking-wider mb-1 flex items-center gap-1.5">
+        <div className="bg-[#172438] border border-[#1E2D44] border-l-4 border-l-[#00D4FF] rounded-xl p-3.5 mb-3.5 min-w-0 shadow-sm">
+          <div className="text-[11px] font-bold text-[#00D4FF] uppercase tracking-wider mb-1 flex items-center gap-1.5">
             <Wrench className="w-3.5 h-3.5 text-[#00D4FF]" />
             <span>Probable Diagnosis</span>
           </div>
@@ -115,7 +115,10 @@ export const RepairCard: React.FC<RepairCardProps> = ({
       {/* Footer bar */}
       <div className="pt-3.5 border-t border-[#1E2D44] flex flex-wrap items-center justify-between gap-3 mt-auto">
         <div className="flex items-center gap-2.5 text-xs text-[#94A3B8] font-medium">
-          <span>{repair.repair_steps.length} Steps</span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF]" />
+            {repair.repair_steps.length} Steps
+          </span>
           <span>•</span>
           <span>{repair.required_tools.length} Tools</span>
         </div>
@@ -126,8 +129,8 @@ export const RepairCard: React.FC<RepairCardProps> = ({
             onClick={handleToggleSpeak}
             className={`p-2 rounded-lg border transition-all ${
               isSpeaking
-                ? 'bg-[#00D4FF] text-[#080D18] border-[#00D4FF] shadow-sm'
-                : 'bg-[#172438] text-[#94A3B8] hover:text-white border-[#1E2D44]'
+                ? 'bg-[#00D4FF] text-[#080D18] border-[#00D4FF] shadow-md shadow-[#00D4FF]/25 font-bold'
+                : 'bg-[#172438] text-[#94A3B8] hover:text-white hover:bg-[#1E2D44] border-[#1E2D44]'
             }`}
             title={isSpeaking ? 'Stop voice readout' : 'Listen to diagnosis and first step'}
           >
@@ -137,10 +140,10 @@ export const RepairCard: React.FC<RepairCardProps> = ({
           <button
             type="button"
             onClick={() => onViewDetails(repair)}
-            className="btn-ghost text-xs text-[#00D4FF] hover:bg-[#00D4FF]/10 flex items-center gap-1.5 font-semibold py-1.5 px-3 rounded-lg border border-transparent hover:border-[#00D4FF]/30"
+            className="btn-ghost text-xs text-[#00D4FF] hover:bg-[#00D4FF]/10 flex items-center gap-1.5 font-bold py-1.5 px-3 rounded-lg border border-[#00D4FF]/20 hover:border-[#00D4FF]/50 transition-all"
           >
             <span>View Details</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </button>
         </div>
       </div>

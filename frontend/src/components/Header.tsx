@@ -78,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({
           <span className="font-extrabold text-base tracking-tight text-white flex items-center">
             Fix<span className="text-[#00D4FF]">Vox</span>
           </span>
-          <span className="text-[9px] font-mono uppercase tracking-wider bg-[#00D4FF]/15 text-[#00D4FF] border border-[#00D4FF]/30 px-1 py-0.2 rounded font-semibold">
+          <span className="text-[11px] font-mono font-semibold bg-[#00D4FF]/10 text-[#00D4FF] border border-[#00D4FF]/30 px-1.5 py-0.5 rounded">
             v2.0
           </span>
         </div>
@@ -91,10 +91,10 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h1 className="text-sm font-bold text-white tracking-wide truncate">
+            <h1 className="text-base font-bold text-white tracking-wide truncate">
               {currentMeta.title}
             </h1>
-            <span className="text-[10px] font-mono uppercase bg-[#172438] text-[#94A3B8] border border-[#1E2D44] px-1.5 py-0.5 rounded flex-shrink-0">
+            <span className="text-xs font-medium bg-[#172438] text-[#94A3B8] border border-[#1E2D44] px-2 py-0.5 rounded flex-shrink-0">
               FixVox Network
             </span>
           </div>

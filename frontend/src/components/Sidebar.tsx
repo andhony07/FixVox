@@ -81,13 +81,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <>
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-black/70 z-40 lg:hidden backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 bg-black/75 z-40 lg:hidden backdrop-blur-sm transition-opacity"
           onClick={onCloseMobileMenu}
         />
       )}
 
       <aside
-        className={`fixed lg:sticky top-0 h-screen w-64 bg-[#080D18] border-r border-[#1E2D44] z-50 transition-transform duration-200 ease-in-out flex flex-col justify-between p-4 flex-shrink-0 select-none overflow-y-auto ${
+        className={`fixed lg:sticky top-0 h-screen w-64 bg-[#080D18] border-r border-[#1E2D44] z-50 transition-transform duration-200 ease-in-out flex flex-col justify-between p-4 sm:p-5 flex-shrink-0 select-none overflow-y-auto ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -98,19 +98,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="flex items-center gap-3 cursor-pointer group"
               onClick={handleBrandClick}
             >
-              <div className="w-10 h-10 rounded-xl bg-[#111B2B] border border-[#1E2D44] group-hover:border-[#00D4FF]/50 flex items-center justify-center p-1.5 shadow-sm transition-colors flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#111B2B] border border-[#1E2D44] group-hover:border-[#00D4FF]/50 flex items-center justify-center p-2 shadow-sm transition-colors flex-shrink-0">
                 <img src="/logo.svg" alt="FixVox Logo" className="w-full h-full object-contain" />
               </div>
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-lg tracking-tight text-white flex items-center">
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-xl tracking-tight text-white flex items-center">
                     Fix<span className="text-[#00D4FF]">Vox</span>
                   </span>
-                  <span className="text-[9px] font-mono uppercase tracking-wider bg-[#00D4FF]/15 text-[#00D4FF] border border-[#00D4FF]/30 px-1 py-0.2 rounded font-semibold">
+                  <span className="text-[11px] font-mono font-semibold bg-[#00D4FF]/10 text-[#00D4FF] border border-[#00D4FF]/30 px-1.5 py-0.5 rounded">
                     v2.0
                   </span>
                 </div>
-                <p className="text-[11px] text-[#94A3B8] font-medium leading-none mt-1 truncate">
+                <p className="text-xs text-[#94A3B8] font-medium leading-none mt-1 truncate">
                   Every Fix Has a Voice.
                 </p>
               </div>
@@ -126,8 +126,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Navigation Items */}
-          <div className="space-y-1">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-[#64748B] px-3 mb-2 font-semibold">
+          <div className="space-y-1.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#64748B] px-3 mb-2.5">
               Navigation
             </div>
 
@@ -138,15 +138,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-all group ${
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition-all group ${
                     isActive
                       ? 'bg-[#172438] text-white border border-[#00D4FF]/40 shadow-sm'
                       : 'text-[#94A3B8] hover:text-white hover:bg-[#111B2B] border border-transparent'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className={`p-1.5 rounded-lg transition-colors flex-shrink-0 ${
+                      className={`p-2 rounded-lg transition-colors flex-shrink-0 ${
                         isActive
                           ? 'bg-[#00D4FF]/20 text-[#00D4FF]'
                           : item.highlight
@@ -156,14 +156,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     >
                       <Icon className="w-4 h-4" />
                     </div>
-                    <span className="text-xs font-semibold truncate flex items-center gap-1.5">
+                    <span className="text-sm font-semibold truncate flex items-center gap-1.5">
                       {item.label}
                       {item.highlight && (
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-pulse flex-shrink-0" />
                       )}
                     </span>
                   </div>
-                  {isActive && <ChevronRight className="w-3.5 h-3.5 text-[#00D4FF] flex-shrink-0 ml-1" />}
+                  {isActive && <ChevronRight className="w-4 h-4 text-[#00D4FF] flex-shrink-0 ml-1" />}
                 </button>
               );
             })}
@@ -172,12 +172,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Footer info box */}
         <div className="pt-4 border-t border-[#1E2D44]">
-          <div className="bg-[#111B2B] border border-[#1E2D44] rounded-xl p-3">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F1F5F9] mb-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#00D4FF] flex-shrink-0" />
+          <div className="bg-[#111B2B] border border-[#1E2D44] rounded-xl p-3.5">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#F1F5F9] mb-1">
+              <ShieldCheck className="w-4 h-4 text-[#00D4FF] flex-shrink-0" />
               <span>Deterministic Engine</span>
             </div>
-            <p className="text-[10px] text-[#64748B] leading-relaxed">
+            <p className="text-xs text-[#94A3B8] leading-relaxed">
               Zero external AI keys. Runs locally on SQLite with deterministic symptom matching.
             </p>
           </div>

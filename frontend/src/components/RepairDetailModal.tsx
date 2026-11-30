@@ -132,24 +132,24 @@ export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, on
             </div>
           </div>
 
-          <div className="bg-[#172438] border border-[#1E2D44] rounded-xl p-4">
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#94A3B8] mb-1.5">
+          <div className="bg-[#172438] border border-[#1E2D44] rounded-xl p-5">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
               Reported Problem Description
             </h4>
-            <p className="text-sm font-semibold text-white mb-3">
+            <p className="text-base font-semibold text-white mb-3.5 leading-relaxed">
               {repair.reported_problem}
             </p>
 
             {repair.symptoms && repair.symptoms.length > 0 && (
               <div>
-                <h5 className="text-[11px] font-mono uppercase text-[#00D4FF] font-semibold mb-2">
+                <h5 className="text-xs font-semibold uppercase tracking-wider text-[#00D4FF] mb-2">
                   Observed Symptoms
                 </h5>
                 <div className="flex flex-wrap gap-2">
                   {repair.symptoms.map((symptom, idx) => (
                     <span
                       key={idx}
-                      className="text-xs bg-[#0B1322] border border-[#1E2D44] text-[#CBD5E1] px-2.5 py-1 rounded-lg"
+                      className="text-xs sm:text-sm bg-[#0B1322] border border-[#1E2D44] text-[#CBD5E1] px-3 py-1.5 rounded-lg"
                     >
                       • {symptom}
                     </span>
@@ -159,18 +159,18 @@ export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, on
             )}
           </div>
 
-          <div className="bg-[#00D4FF]/10 border border-[#00D4FF]/30 rounded-xl p-4">
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#00D4FF] mb-1">
+          <div className="bg-[#00D4FF]/10 border border-[#00D4FF]/30 rounded-xl p-5">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#00D4FF] mb-1.5">
               Probable Root Cause & Diagnosis
             </h4>
-            <p className="text-sm text-white font-medium leading-relaxed">
+            <p className="text-sm sm:text-base text-white font-medium leading-relaxed">
               {repair.possible_diagnosis}
             </p>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h4 className="text-sm font-bold text-white flex items-center gap-2">
+              <h4 className="text-base font-bold text-white flex items-center gap-2">
                 <ListOrdered className="w-4 h-4 text-[#00D4FF]" />
                 <span>Step-by-Step Repair Instructions</span>
               </h4>
@@ -179,18 +179,18 @@ export const RepairDetailModal: React.FC<RepairDetailModalProps> = ({ repair, on
               </span>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {repair.repair_steps.map((step, idx) => {
                 const isStepSpeaking = activeSpeakingStep === idx;
                 return (
                   <div
                     key={idx}
-                    className="flex items-start gap-3 p-3.5 rounded-xl bg-[#172438] border border-[#1E2D44] hover:border-[#00D4FF]/30 transition-colors"
+                    className="flex items-start gap-3.5 p-4 rounded-xl bg-[#172438] border border-[#1E2D44] hover:border-[#00D4FF]/30 transition-colors"
                   >
                     <div className="w-6 h-6 rounded-full bg-[#00D4FF]/20 text-[#00D4FF] flex items-center justify-center font-mono text-xs font-bold flex-shrink-0 mt-0.5">
                       {idx + 1}
                     </div>
-                    <div className="flex-1 text-xs sm:text-sm text-[#F1F5F9] leading-relaxed">
+                    <div className="flex-1 text-sm text-[#F1F5F9] leading-relaxed">
                       {step}
                     </div>
                     <button

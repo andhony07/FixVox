@@ -222,17 +222,16 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
     <div className="page-wrapper space-y-8 animate-fade-in">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#00D4FF]">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#00D4FF] bg-[#00D4FF]/10 px-2 py-0.5 rounded border border-[#00D4FF]/25">
               Core Voice Interface
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF]" />
             <span className="text-xs text-[#94A3B8]">en-IN & ta-IN Dual Engine</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
             Voice Repair Assistant
           </h1>
-          <p className="text-xs sm:text-sm text-[#94A3B8] mt-1">
+          <p className="text-sm sm:text-base text-[#94A3B8] mt-1.5 leading-relaxed">
             Describe what is broken. FixVox identifies the appliance, isolates symptoms, and reads diagnostic steps aloud.
           </p>
         </div>
@@ -338,9 +337,9 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
         )}
 
         <div className="space-y-2">
-          <label className="text-xs font-mono font-bold uppercase tracking-wider text-[#94A3B8] flex items-center justify-between">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8] flex items-center justify-between">
             <span>Recognized Speech / Problem Description</span>
-            <span className="text-[11px] font-normal text-[#64748B]">Editable before submission</span>
+            <span className="text-xs font-normal text-[#94A3B8]">Editable before submission</span>
           </label>
 
           <div className="relative">
@@ -349,7 +348,7 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
               value={transcript}
               onChange={(e) => setTranscript(e.target.value)}
               placeholder="e.g. My washing machine is running, but water is not draining..."
-              className="input-base text-sm resize-none pr-10"
+              className="input-base text-sm sm:text-base resize-none pr-10 leading-relaxed"
             />
           </div>
 
@@ -425,18 +424,18 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
                 <span className="p-1 rounded bg-[#00D4FF]/20 text-[#00D4FF]">
                   <CheckCircle className="w-4 h-4" />
                 </span>
-                <h3 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
+                <h3 className="text-sm font-bold text-white tracking-wide">
                   Deterministic Query Extraction
                 </h3>
               </div>
-              <span className="text-xs text-[#94A3B8] font-mono">
-                {searchResponse.count} Match(es) Found
+              <span className="text-xs font-semibold text-[#00D4FF] bg-[#00D4FF]/10 px-2 py-0.5 rounded border border-[#00D4FF]/30">
+                {searchResponse.count} Match{searchResponse.count === 1 ? '' : 'es'} Found
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              <div className="bg-[#172438] p-3 rounded-xl border border-[#1E2D44]">
-                <div className="text-[10px] font-mono text-[#94A3B8] uppercase mb-1">
+              <div className="bg-[#172438] p-3.5 rounded-xl border border-[#1E2D44]">
+                <div className="text-xs font-semibold text-[#94A3B8] mb-1">
                   Identified Appliance
                 </div>
                 <div className="text-sm font-bold text-[#00D4FF]">
@@ -444,22 +443,22 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
                 </div>
               </div>
 
-              <div className="bg-[#172438] p-3 rounded-xl border border-[#1E2D44]">
-                <div className="text-[10px] font-mono text-[#94A3B8] uppercase mb-1">
+              <div className="bg-[#172438] p-3.5 rounded-xl border border-[#1E2D44]">
+                <div className="text-xs font-semibold text-[#94A3B8] mb-1">
                   Identified Symptoms
                 </div>
-                <div className="text-xs font-semibold text-white">
+                <div className="text-sm font-semibold text-white">
                   {searchResponse.detected_symptoms.length > 0
                     ? searchResponse.detected_symptoms.join(', ')
                     : 'Broad symptom query'}
                 </div>
               </div>
 
-              <div className="bg-[#172438] p-3 rounded-xl border border-[#1E2D44]">
-                <div className="text-[10px] font-mono text-[#94A3B8] uppercase mb-1">
+              <div className="bg-[#172438] p-3.5 rounded-xl border border-[#1E2D44]">
+                <div className="text-xs font-semibold text-[#94A3B8] mb-1">
                   Extracted Keywords
                 </div>
-                <div className="text-xs font-mono text-[#CBD5E1] truncate">
+                <div className="text-sm text-[#CBD5E1] truncate font-mono">
                   {searchResponse.extracted_keywords.length > 0
                     ? searchResponse.extracted_keywords.join(', ')
                     : '—'}
@@ -468,13 +467,13 @@ export const VoiceAssistantPage: React.FC<VoiceAssistantPageProps> = ({
             </div>
 
             {searchResponse.spoken_response && (
-              <div className="bg-[#0B1322] border border-[#1E2D44] rounded-xl p-3.5 flex items-start gap-3">
-                <Volume2 className="w-4 h-4 text-[#00D4FF] flex-shrink-0 mt-0.5" />
+              <div className="bg-[#0B1322] border border-[#1E2D44] rounded-xl p-4 flex items-start gap-3.5">
+                <Volume2 className="w-5 h-5 text-[#00D4FF] flex-shrink-0 mt-0.5" />
                 <div className="space-y-1 flex-1">
-                  <div className="text-[10px] font-mono uppercase text-[#00D4FF] font-bold">
-                    Spoken Voice Response (TTS Output)
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#00D4FF]">
+                    Spoken Diagnostic Summary
                   </div>
-                  <p className="text-xs sm:text-sm text-white italic">
+                  <p className="text-sm sm:text-base text-white italic leading-relaxed">
                     "{searchResponse.spoken_response}"
                   </p>
                 </div>

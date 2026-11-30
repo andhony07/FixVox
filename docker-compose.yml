@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: fixvox-backend
+    restart: unless-stopped
+    environment:
+      - DATABASE_PATH=/app/data/fixvox.db
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - fixvox-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 4s
+      timeout: 3s
+      retries: 5
+      start_period: 3s
+    expose:
+      - "8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: fixvox-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  fixvox-data:
+    name: fixvox_sqlite_data

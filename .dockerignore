@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+.git
+.gitignore
+.env
+.pytest_cache
+**/__pycache__
+**/*.pyc
+backend/tests/test_fixvox.db
+backend/data/*.db
+frontend/dist
+.vscode
+.idea

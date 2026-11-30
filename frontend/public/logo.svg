@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="cyanBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#3688FF"/>
+    </linearGradient>
+    <linearGradient id="neonGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0055FF" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base Container -->
+  <rect x="6" y="6" width="108" height="108" rx="26" fill="#111B2B" stroke="#1E2D44" stroke-width="2.5"/>
+
+  <!-- Audio Waveform Outer Bars -->
+  <!-- Left Bars -->
+  <rect x="22" y="48" width="5.5" height="24" rx="2.75" fill="#3688FF" opacity="0.6"/>
+  <rect x="33" y="38" width="5.5" height="44" rx="2.75" fill="#00D4FF" opacity="0.85"/>
+  <rect x="44" y="26" width="5.5" height="68" rx="2.75" fill="url(#cyanBlueGrad)"/>
+
+  <!-- Center Tool & Mic Hybrid -->
+  <!-- Central Vertical Shaft / Mic -->
+  <rect x="56" y="18" width="8" height="52" rx="4" fill="#FFFFFF"/>
+  <!-- Wrench Head at Top -->
+  <path d="M52 20 C52 14 68 14 68 20 L66 28 C62 30 58 30 54 28 Z" fill="url(#cyanBlueGrad)"/>
+  <circle cx="60" cy="22" r="3" fill="#111B2B"/>
+  
+  <!-- Sound Wave Arc Rings around Tool -->
+  <path d="M48 64 C48 71.5 53.5 76 60 76 C66.5 76 72 71.5 72 64" stroke="#00D4FF" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="60" y1="76" x2="60" y2="92" stroke="#00D4FF" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="50" y1="92" x2="70" y2="92" stroke="#00D4FF" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Right Bars -->
+  <rect x="70" y="26" width="5.5" height="68" rx="2.75" fill="url(#cyanBlueGrad)"/>
+  <rect x="81" y="38" width="5.5" height="44" rx="2.75" fill="#00D4FF" opacity="0.85"/>
+  <rect x="92" y="48" width="5.5" height="24" rx="2.75" fill="#3688FF" opacity="0.6"/>
+</svg>

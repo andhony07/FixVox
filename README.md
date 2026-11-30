@@ -497,14 +497,6 @@ Potential improvements beyond the current MVP include:
 
 ---
 
-## License
-
-This project is intended for hackathon demonstration and further development.
-
-Choose and add an explicit open-source license before claiming that the repository is open-source. For example, an MIT license requires a `LICENSE` file in the repository.
-
----
-
 ## Project Information
 
 **Project:** FixVox — Voice-Powered Local Repair Knowledge Network  

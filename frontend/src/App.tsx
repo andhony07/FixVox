@@ -63,10 +63,12 @@ export const App: React.FC = () => {
         onSelectSection={(sec) => handleNavigate(sec)}
         mobileMenuOpen={mobileMenuOpen}
         onCloseMobileMenu={() => setMobileMenuOpen(false)}
+        onNavigateHome={() => handleNavigate('home')}
       />
 
       <div className="main-content">
         <Header
+          currentSection={currentSection}
           language={language}
           onLanguageChange={setLanguage}
           isMicAvailable={isMicAvailable}

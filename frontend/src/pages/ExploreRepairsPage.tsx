@@ -98,7 +98,7 @@ export const ExploreRepairsPage: React.FC<ExploreRepairsPageProps> = ({
 
       <div className="card-base p-4 sm:p-5 space-y-4 bg-[#111B2B]">
         <form onSubmit={handleSearchSubmit} className="flex gap-2">
-          <div className="relative flex-1">
+          <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -108,14 +108,14 @@ export const ExploreRepairsPage: React.FC<ExploreRepairsPageProps> = ({
               className="input-base pl-10 text-xs sm:text-sm"
             />
           </div>
-          <button type="submit" className="btn-primary text-xs sm:text-sm px-4">
+          <button type="submit" className="btn-primary text-xs sm:text-sm px-4 flex-shrink-0">
             Search
           </button>
           {(searchQuery || selectedCategory !== 'All' || selectedSource !== 'All') && (
             <button
               type="button"
               onClick={handleResetFilters}
-              className="btn-secondary text-xs sm:text-sm px-3"
+              className="btn-secondary text-xs sm:text-sm px-3 flex-shrink-0"
               title="Reset filters"
             >
               <RotateCcw className="w-4 h-4" />

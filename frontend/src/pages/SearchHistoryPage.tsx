@@ -89,10 +89,10 @@ export const SearchHistoryPage: React.FC<SearchHistoryPageProps> = ({
               <div
                 key={item.id}
                 onClick={() => onRepeatSearch(item.query)}
-                className="p-4 sm:p-5 hover:bg-[#172438] cursor-pointer transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
+                className="p-4 sm:p-5 hover:bg-[#172438] cursor-pointer transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 group min-w-0"
               >
-                <div className="space-y-1.5 max-w-xl">
-                  <div className="flex items-center gap-2">
+                <div className="space-y-1.5 max-w-xl min-w-0 flex-1">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs font-mono font-bold bg-[#172438] group-hover:bg-[#1E2F4A] text-[#00D4FF] px-2 py-0.5 rounded border border-[#00D4FF]/30">
                       {item.language}
                     </span>
@@ -106,12 +106,12 @@ export const SearchHistoryPage: React.FC<SearchHistoryPageProps> = ({
                     </span>
                   </div>
 
-                  <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#00D4FF] transition-colors">
+                  <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#00D4FF] transition-colors break-words">
                     "{item.query}"
                   </h3>
 
                   {item.detected_symptoms && (
-                    <div className="text-xs text-[#94A3B8]">
+                    <div className="text-xs text-[#94A3B8] break-words">
                       <span className="text-[#64748B]">Symptoms: </span>
                       {item.detected_symptoms}
                     </div>
